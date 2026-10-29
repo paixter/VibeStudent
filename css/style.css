@@ -151,6 +151,20 @@ button {
     background-color: #61267C;
 }
 
+.burger-btn {
+    display: none;
+    padding: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger-btn img {
+    display: block;
+    width: 40px;
+    height: 32px;
+}
+
 /* Главный экран (Hero) */
 .hero-section {
     margin-top: 96px;
@@ -303,6 +317,11 @@ button {
     display: inline-grid;
 	align-items: flex-start;
 }
+
+.card-icon{
+		width: 58px;
+		margin-bottom: 16px;
+	}
 
 .card-title {
     font-size: var(--h3-size);
@@ -518,18 +537,7 @@ button {
 	}
 	
 	.burger-btn {
-		display: flex;
-		flex-direction: column;
-		gap: 5px;
-		padding: 5px;
-	}
-
-	.burger-btn span {
 		display: block;
-		width: 24px;
-		height: 2px;
-		background-color: var(--white);
-		border-radius: 2px;
 	}
 	
 	/* Главный экран (Hero) */
