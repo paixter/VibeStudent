@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "title": "DeepSeek",
+    "category": "Написание статей, Кодинг",
+    "categories": ["articles", "coding"],
+    "description": "Продвинутая модель для математики, физического моделирования и написания кода.",
+    "tags": ["статьи", "кодинг", "математика"],
+    "image": "assets/images/DeepSeek.png",
+    "link": "https://chat.deepseek.com",
+    "rating": 4.9
+  },
+  {
+    "id": 2,
+    "title": "Gamma App",
+    "category": "Презентации",
+    "categories": ["presentations"],
+    "description": "Быстрое создание презентаций и докладов по текстовому описанию со стильным дизайном.",
+    "tags": ["презентации", "доклады", "дизайн"],
+    "image": "assets/images/GammaApp.png",
+    "link": "https://gamma.app",
+    "rating": 4.7
+  },
+  {
+    "id": 3,
+    "title": "Claude",
+    "category": "Написание статей, Решение задач",
+    "categories": ["articles", "tasks"],
+    "description": "Анализирует длинные научные статьи, книги и пишет глубокие академические тексты.",
+    "tags": ["статьи", "анализ текста", "задачи"],
+    "image": "assets/images/Claude.png",
+    "link": "https://claude.ai",
+    "rating": 4.9
+  },
+  {
+    "id": 4,
+    "title": "ChatGPT",
+    "category": "Решение задач",
+    "categories": ["tasks"],
+    "description": "Универсальный помощник для написания эссе, рефератов и генерации идей.",
+    "tags": ["эссе", "рефераты", "генерация идей"],
+    "image": "assets/images/ChatGPT.png",
+    "link": "https://chatgpt.com",
+    "rating": 4.9
+  },
+  {
+    "id": 5,
+    "title": "Gemini",
+    "category": "Решение задач",
+    "categories": ["tasks"],
+    "description": "Помогает писать тексты, планировать задачи, генерировать идеи и искать ответы на сложные вопросы.",
+    "tags": ["планирование", "тексты", "поиск ответов"],
+    "image": "assets/images/Gemini.png",
+    "link": "https://gemini.google.com",
+    "rating": 5.0
+  },
+  {
+    "id": 6,
+    "title": "Алиса AI",
+    "category": "Написание статей",
+    "categories": ["articles", "images"],
+    "description": "Пишет и редактирует тексты любой сложности. Создает квадратные изображения по текстовому описанию.",
+    "tags": ["статьи", "редактура", "изображения"],
+    "image": "assets/images/AlisaAI.png",
+    "link": "https://alice.yandex.ru",
+    "rating": 4.8
+  },
+  {
+    "id": 7,
+    "title": "DeepL",
+    "category": "Перевод",
+    "categories": ["translation"],
+    "description": "Сервис широко признан одним из самых точных и естественных переводчиков в мире, часто превосходящим по качеству традиционные инструменты вроде Google Translate",
+    "tags": ["перевод", "иностранные языки"],
+    "image": "assets/images/DeepL.png",
+    "link": "https://www.deepl.com/translator",
+    "rating": 4.9
+  },
+  {
+    "id": 8,
+    "title": "Gigachat",
+    "category": "Написание статей, Изображения",
+    "categories": ["articles", "images"],
+    "description": "Создание статей, постов для соцсетей, деловых писем, рефератов, генерация идей, а также суммаризация (краткая выжимка) больших текстов.",
+    "tags": ["статьи", "соцсети", "суммаризация"],
+    "image": "assets/images/Gigachat.png",
+    "link": "https://giga.chat",
+    "rating": 4.5
+  }
+]
