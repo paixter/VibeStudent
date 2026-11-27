@@ -374,11 +374,11 @@ button {
 }
 
 .btn-card:hover {
-    background-color: #61267C;
+    background-color: var(--purple);
 }
 
 .btn-card:active {
-    background-color: var(--purple);
+    background-color: #61267C;
 }
 
 /* О ПРОЕКТЕ */
