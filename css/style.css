@@ -304,11 +304,18 @@ button {
     flex-direction: column;
     transition: 0.25s ease-in-out;
 	min-height: 352px;
+	cursor: pointer;
 }
 
 .ai-card:hover {
     border-color: rgba(157, 92, 255, 0.4);
     transform: translateY(-2px);
+}
+
+/* Карточку можно открыть с клавиатуры — показываем, что она в фокусе */
+.ai-card:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
 }
 
 .card-top {
@@ -374,76 +381,11 @@ button {
 }
 
 .btn-card:hover {
-    background-color: var(--purple);
+    background-color: #61267C;
 }
 
 .btn-card:active {
-    background-color: #61267C;
-}
-
-/* Состояния каталога: загрузка, ошибка, пустой результат */
-.catalog-state {
-    grid-column: 1 / -1;
-    background-color: var(--bg-light);
-    border: var(--border);
-    border-radius: var(--medium-radius);
-    padding: 32px 24px;
-    text-align: center;
-}
-
-.catalog-state__title {
-    font-size: var(--h3-size);
-    font-weight: var(--bold);
-    line-height: var(--h3-height);
-    margin-bottom: 8px;
-}
-
-.catalog-state__text {
-    max-width: 620px;
-    margin: 0 auto;
-    color: var(--p-color);
-    font-size: var(--p-size);
-    font-weight: var(--regular);
-    line-height: var(--p-height);
-}
-
-.catalog-state--error {
-    border-color: #F87171;
-}
-
-.catalog-state--error .catalog-state__title {
-    color: #F87171;
-}
-
-.catalog-state__spinner {
-    width: 24px;
-    height: 24px;
-    margin: 0 auto 16px;
-    border: 2px solid var(--bg-dark);
-    border-top-color: var(--purple);
-    border-radius: 50%;
-    animation: catalog-spin 0.8s linear infinite;
-}
-
-@keyframes catalog-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.retry-btn {
-    margin-top: 16px;
-    padding: 8px 24px;
     background-color: var(--purple);
-    color: var(--white);
-    border-radius: var(--small-radius);
-    font-size: 13px;
-    font-weight: var(--bold);
-    line-height: 16px;
-}
-
-.retry-btn:hover {
-    background-color: #61267C;
 }
 
 /* О ПРОЕКТЕ */
@@ -737,8 +679,30 @@ button {
 	}
 }
 
-/* Мобильная */
+/* Микро планшет */
 @media (max-width: 530px) {
+	/* Главный экран (Hero) */
+	.hero-section {
+		margin-top: 32px;
+	}
+	
+	.stats-grid {
+		flex-direction: column;
+		gap: 8px;
+	}
+	
+	.stat-card {
+		width: 100%;
+		min-width: auto;
+	}
+	
+	.stat-number {
+		margin-bottom: 9px;
+	}
+}
+
+/* Мобильная */
+@media (max-width: 529px) {
 	:root {
 		--h1-size: 20px;
 		--h1-height: 28px;
@@ -775,14 +739,11 @@ button {
 	}
 
 	.stats-grid {
-		flex-direction: column;
 		margin-top: 20px;
 		gap: 8px;
 	}
 
 	.stat-card {
-		width: 100%;
-		min-width: auto;
 		min-height: 64px;
 		padding: 8px 20px;
 		border-radius: var(--medium-radius);
@@ -838,10 +799,6 @@ button {
 	}
 
 	/* Каталог ИИ */
-	.catalog-state {
-        padding: 24px 16px;
-    }
-	
 	.catalog-section {
 		margin-top: 32px;
 	}
@@ -1006,4 +963,278 @@ button {
 		font-size: 12px;
 		line-height: 15px;
 	}
+}
+
+/* Пустой результат поиска и подсказка <noscript> */
+.catalog-state {
+    grid-column: 1 / -1;
+    background-color: var(--bg-light);
+    border: var(--border);
+    border-radius: var(--medium-radius);
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.catalog-state__title {
+    font-size: var(--h3-size);
+    font-weight: var(--bold);
+    line-height: var(--h3-height);
+    margin-bottom: 8px;
+}
+
+.catalog-state__text {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--p-color);
+    font-size: var(--p-size);
+    font-weight: var(--regular);
+    line-height: var(--p-height);
+}
+
+@media (max-width: 530px) {
+    .catalog-state {
+        padding: 24px 16px;
+    }
+}
+
+/* Модальное окно с подробной информацией об инструменте */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Окно открыто (класс добавляет js/script.js) */
+.modal.modal--open {
+    display: flex;
+}
+
+/* Затемнённый фон вокруг окна */
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.modal-window {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background-color: var(--bg-light);
+    border: var(--border);
+    border-radius: var(--medium-radius);
+    padding: 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+    animation: modal-appear 0.2s ease-in-out;
+}
+
+.modal-window::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-window::-webkit-scrollbar-thumb {
+    background-color: #334155;
+    border-radius: 4px;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Пока окно открыто, страница под ним не прокручивается */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* Крестик в правом верхнем углу */
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-dark);
+    border: var(--border);
+    border-radius: var(--small-radius);
+    color: var(--p-color);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    background-color: #61267C;
+    border-color: var(--purple);
+    color: var(--white);
+}
+
+/* Шапка окна: иконка, название, категория, рейтинг */
+.modal-head {
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    grid-template-areas:
+        "icon title rating"
+        "icon category rating";
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 4px;
+    padding-right: 32px;
+    margin-bottom: 16px;
+}
+
+.modal-icon {
+    grid-area: icon;
+    width: 58px;
+    height: 58px;
+}
+
+.modal-title {
+    grid-area: title;
+    font-size: var(--h2-size);
+    font-weight: var(--bold);
+    line-height: var(--h2-height);
+}
+
+.modal-category {
+    grid-area: category;
+    color: var(--purple);
+    font-size: var(--p-size);
+    font-weight: 600;
+    line-height: var(--p-height);
+}
+
+.modal-rating {
+    grid-area: rating;
+    min-width: 58px;
+    background-color: var(--bg-dark);
+    color: var(--green);
+    padding: 7px 10px;
+    border: 1px solid var(--green);
+    border-radius: var(--medium-radius);
+    font-size: 12px;
+    font-weight: var(--bold);
+    line-height: 15px;
+    text-align: center;
+}
+
+/* Основное описание */
+.modal-about {
+    color: var(--p-color);
+    font-size: var(--p-size);
+    font-weight: var(--regular);
+    line-height: var(--p-height);
+}
+
+/* Подзаголовок «Что умеет» */
+.modal-subtitle {
+    font-size: var(--h3-size);
+    font-weight: var(--bold);
+    line-height: var(--h3-height);
+    margin: 24px 0 12px;
+}
+
+.modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-list-item {
+    position: relative;
+    padding-left: 20px;
+    color: var(--p-color);
+    font-size: var(--p-size);
+    font-weight: var(--regular);
+    line-height: var(--p-height);
+}
+
+.modal-list-item::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--purple);
+}
+
+/* Кнопка внизу окна */
+.modal-actions {
+    display: flex;
+    margin-top: 24px;
+}
+
+.modal-actions .btn-card {
+    flex: 1;
+    margin: 0;
+}
+
+/* Мобильная версия модального окна */
+@media (max-width: 650px) {
+    .modal-window {
+        padding: 20px;
+    }
+
+    .modal-head {
+        grid-template-columns: 44px 1fr auto;
+        column-gap: 12px;
+    }
+
+    .modal-icon {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 529px) {
+    .modal {
+        padding: 12px;
+    }
+
+    .modal-window {
+        padding: 16px;
+        max-height: calc(100vh - 24px);
+    }
+
+    .modal-close {
+        top: 12px;
+        right: 12px;
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+
+    .modal-head {
+        grid-template-columns: 44px 1fr auto;
+        grid-template-areas:
+            "icon title rating"
+            "icon category category";
+    }
+}
+
+/* Если пользователь отключил анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+    .modal-window {
+        animation: none;
+    }
 }

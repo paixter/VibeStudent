@@ -120,6 +120,17 @@
         </div>
     </footer>
 
+    <!-- Модальное окно с подробной информацией об инструменте.
+         Содержимое подставляется из data/data.json в js/script.js -->
+    <div class="modal" id="tool-modal" aria-hidden="true">
+        <div class="modal-overlay" data-modal-close></div>
+
+        <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" type="button" id="modal-close" aria-label="Закрыть окно">&times;</button>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
     <script src="js/script.js" defer></script>
 </body>
 </html>
